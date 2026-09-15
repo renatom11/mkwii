@@ -1,0 +1,46 @@
+# KCL flag table for this track.
+#
+# Each line maps an OBJ material name to the 16-bit KCL flag every triangle
+# using that material gets.  Name your Blender materials after the left column
+# and the collision type follows the mesh automatically.
+#
+# The low 5 bits are the collision type (table below).  Bits 8-12 hold the
+# variant, which picks the surface sound and dust effect, and the remaining
+# bits hold per-type flags such as trickable.  Look the variant and flag bits
+# up on the Wiiki's KCL page before using anything other than 0.
+#
+# NOTE: the flag-file syntax differs between wkclt releases.  If wkclt rejects
+# this file, run 'wkclt help' and adjust the syntax - the table itself stays.
+
+road            = 0x0000    # normal driveable road
+road_slippery   = 0x0001
+offroad_weak    = 0x0002    # light grass, slight slowdown
+offroad         = 0x0003
+offroad_heavy   = 0x0004    # deep sand or mud
+road_slippery2  = 0x0005
+boost_panel     = 0x0006
+boost_ramp      = 0x0007
+jump_pad        = 0x0008
+item_road       = 0x0009    # items pass, karts fall through
+solid_fall      = 0x000a    # lands you back on track (shallow water)
+moving_water    = 0x000b
+wall            = 0x000c
+wall_invisible  = 0x000d
+item_wall       = 0x000e    # blocks items only
+wall3           = 0x000f
+fall_boundary   = 0x0010    # out of bounds, triggers Lakitu
+cannon_trigger  = 0x0011    # needs a matching CNPT entry in the KMP
+force_recalc    = 0x0012
+halfpipe_ramp   = 0x0013
+wall_player     = 0x0014    # blocks karts only
+moving_road     = 0x0015
+sticky_road     = 0x0016
+road2           = 0x0017
+sound_trigger   = 0x0018
+wall_weak       = 0x0019
+effect_trigger  = 0x001a
+item_state      = 0x001b
+halfpipe_wall   = 0x001c
+rotating_road   = 0x001d
+wall_special    = 0x001e
+wall_invisible2 = 0x001f

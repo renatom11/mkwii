@@ -1,0 +1,323 @@
+#KMP-TXT v1
+#
+# Template course.kmp: a flat oval, 3 laps, radius 2000, driven clockwise
+# when seen from above.  Every section the game needs is present and wired
+# up, so this compiles and validates as-is - replace the coordinates with
+# your own track's once the model exists.
+#
+# Conventions used below (see docs/kmp-format.md):
+#   pos / rot are x, y, z; rot is in degrees
+#   yaw 0 faces +Z and positive yaw turns toward +X
+#   CKPT left / right are x, z only, ordered from the driver's point of view
+#   '-' means 'no link' (0xff / 0xffff in the binary)
+#
+# Verify in Dolphin before trusting either convention: a mirrored checkpoint
+# pair counts laps backwards, and a wrong yaw puts the grid facing a wall.
+
+[KTPT]
+# one entry, player = -1, applies to the whole starting grid
+entry
+  pos            = 0, 100, 2000
+  rot            = 0, 90, 0
+  player         = -1
+
+[ENPT]
+# 16 points around the centreline; range is the width CPUs may wander
+entry            # 0
+  pos            = 0, 0, 2000
+  range          = 600
+entry            # 1
+  pos            = 765.367, 0, 1847.759
+  range          = 600
+entry            # 2
+  pos            = 1414.214, 0, 1414.214
+  range          = 600
+entry            # 3
+  pos            = 1847.759, 0, 765.367
+  range          = 600
+entry            # 4
+  pos            = 2000, 0, 0
+  range          = 600
+entry            # 5
+  pos            = 1847.759, 0, -765.367
+  range          = 600
+entry            # 6
+  pos            = 1414.214, 0, -1414.214
+  range          = 600
+entry            # 7
+  pos            = 765.367, 0, -1847.759
+  range          = 600
+entry            # 8
+  pos            = 0, 0, -2000
+  range          = 600
+entry            # 9
+  pos            = -765.367, 0, -1847.759
+  range          = 600
+entry            # 10
+  pos            = -1414.214, 0, -1414.214
+  range          = 600
+entry            # 11
+  pos            = -1847.759, 0, -765.367
+  range          = 600
+entry            # 12
+  pos            = -2000, 0, 0
+  range          = 600
+entry            # 13
+  pos            = -1847.759, 0, 765.367
+  range          = 600
+entry            # 14
+  pos            = -1414.214, 0, 1414.214
+  range          = 600
+entry            # 15
+  pos            = -765.367, 0, 1847.759
+  range          = 600
+
+[ENPH]
+# a single group that loops back into itself - a closed circuit
+entry
+  start          = 0
+  length         = 16
+  prev           = 0
+  next           = 0
+
+[ITPT]
+# shells follow their own, usually tighter, route
+entry            # 0
+  pos            = 0, 0, 2000
+  range          = 400
+entry            # 1
+  pos            = 765.367, 0, 1847.759
+  range          = 400
+entry            # 2
+  pos            = 1414.214, 0, 1414.214
+  range          = 400
+entry            # 3
+  pos            = 1847.759, 0, 765.367
+  range          = 400
+entry            # 4
+  pos            = 2000, 0, 0
+  range          = 400
+entry            # 5
+  pos            = 1847.759, 0, -765.367
+  range          = 400
+entry            # 6
+  pos            = 1414.214, 0, -1414.214
+  range          = 400
+entry            # 7
+  pos            = 765.367, 0, -1847.759
+  range          = 400
+entry            # 8
+  pos            = 0, 0, -2000
+  range          = 400
+entry            # 9
+  pos            = -765.367, 0, -1847.759
+  range          = 400
+entry            # 10
+  pos            = -1414.214, 0, -1414.214
+  range          = 400
+entry            # 11
+  pos            = -1847.759, 0, -765.367
+  range          = 400
+entry            # 12
+  pos            = -2000, 0, 0
+  range          = 400
+entry            # 13
+  pos            = -1847.759, 0, 765.367
+  range          = 400
+entry            # 14
+  pos            = -1414.214, 0, 1414.214
+  range          = 400
+entry            # 15
+  pos            = -765.367, 0, 1847.759
+  range          = 400
+
+[ITPH]
+entry
+  start          = 0
+  length         = 16
+  prev           = 0
+  next           = 0
+
+[CKPT]
+# checkpoint 0 is the lap trigger (type 0); the rest are normal (-).
+# respawn points at the same index, so a fall puts you back on this stretch.
+entry            # 0
+  left           = 0, 1200
+  right          = 0, 2800
+  respawn        = 0
+  type           = 0
+  prev           = -
+  next           = 1
+entry            # 1
+  left           = 848.528, 848.528
+  right          = 1979.899, 1979.899
+  respawn        = 1
+  type           = -
+  prev           = 0
+  next           = 2
+entry            # 2
+  left           = 1200, 0
+  right          = 2800, 0
+  respawn        = 2
+  type           = -
+  prev           = 1
+  next           = 3
+entry            # 3
+  left           = 848.528, -848.528
+  right          = 1979.899, -1979.899
+  respawn        = 3
+  type           = -
+  prev           = 2
+  next           = 4
+entry            # 4
+  left           = 0, -1200
+  right          = 0, -2800
+  respawn        = 4
+  type           = -
+  prev           = 3
+  next           = 5
+entry            # 5
+  left           = -848.528, -848.528
+  right          = -1979.899, -1979.899
+  respawn        = 5
+  type           = -
+  prev           = 4
+  next           = 6
+entry            # 6
+  left           = -1200, 0
+  right          = -2800, 0
+  respawn        = 6
+  type           = -
+  prev           = 5
+  next           = 7
+entry            # 7
+  left           = -848.528, 848.528
+  right          = -1979.899, 1979.899
+  respawn        = 7
+  type           = -
+  prev           = 6
+  next           = -
+
+[CKPH]
+entry
+  start          = 0
+  length         = 8
+  prev           = 0
+  next           = 0
+
+[GOBJ]
+# Objects go here, one 'entry' each.  Look the id up in the Wiiki's object
+# table - ids are slot dependent, and an object the slot does not load is a
+# silent crash.  presence 0x3f shows the object in every mode.
+#
+# entry
+#   id           = <see the Wiiki object list>
+#   pos          = 0, 0, 0
+#   rot          = 0, 0, 0
+#   scale        = 1, 1, 1
+#   route        = -          # POTI route index for moving objects
+#   settings     = 0, 0, 0, 0, 0, 0, 0, 0
+#   presence     = 0x3f
+
+[POTI]
+# Routes for moving objects and moving cameras.  Add 'route' then its
+# 'point's; reference the route by index from GOBJ, AREA or CAME.
+#
+# route
+#   smooth       = off
+#   cyclic       = on
+#   point
+#     pos        = 0, 0, 0
+#     setting1   = 0
+#     setting2   = 0
+
+[AREA]
+# Camera switches, effect volumes, boo and moving-road areas.  shape 0 is a
+# box, 1 a cylinder; type 0 hands the camera over to the CAME index below.
+#
+# entry
+#   shape        = 0
+#   type         = 0
+#   camera       = 0
+#   priority     = 0
+#   pos          = 0, 0, 0
+#   rot          = 0, 0, 0
+#   scale        = 1, 1, 1
+
+[CAME]
+# At minimum the opening pan needs one camera.  opening_index picks which
+# entry starts the intro; chain the rest with 'next'.  Camera types are
+# listed on the Wiiki - type 0 is a fixed camera looking from pos to view.
+@opening_index = 0
+entry            # 0: looks at the start line from outside the first corner
+  type           = 0
+  next           = -
+  shake          = 0
+  route          = -
+  start          = 0
+  movie          = 0
+  pos            = 1200, 900, 3200
+  rot            = 0, 0, 0
+  zoom_start     = 60
+  zoom_end       = 45
+  view_start     = 0, 200, 2000
+  view_end       = 0, 200, 2000
+  time           = 240
+
+[JGPT]
+# one respawn per checkpoint, on the centreline, facing the driving direction
+entry            # 0
+  pos            = 0, 300, 2000
+  rot            = 0, 90, 0
+  id             = 0
+  range          = -1
+entry            # 1
+  pos            = 1414.214, 300, 1414.214
+  rot            = 0, 135, 0
+  id             = 1
+  range          = -1
+entry            # 2
+  pos            = 2000, 300, 0
+  rot            = 0, 180, 0
+  id             = 2
+  range          = -1
+entry            # 3
+  pos            = 1414.214, 300, -1414.214
+  rot            = 0, -135, 0
+  id             = 3
+  range          = -1
+entry            # 4
+  pos            = 0, 300, -2000
+  rot            = 0, -90, 0
+  id             = 4
+  range          = -1
+entry            # 5
+  pos            = -1414.214, 300, -1414.214
+  rot            = 0, -45, 0
+  id             = 5
+  range          = -1
+entry            # 6
+  pos            = -2000, 300, 0
+  rot            = 0, 0, 0
+  id             = 6
+  range          = -1
+entry            # 7
+  pos            = -1414.214, 300, 1414.214
+  rot            = 0, 45, 0
+  id             = 7
+  range          = -1
+
+[CNPT]
+# Cannon destinations, referenced by cannon KCL triangles. None here.
+
+[MSPT]
+# Battle mode end positions. Only needed for battle arenas.
+
+[STGI]
+entry
+  lap_count      = 3
+  pole_position  = left
+  driver_distance = normal
+  lens_flare     = on
+  flare_color    = 0xff, 0xff, 0xff, 0x4b
+  speed_factor   = 1
